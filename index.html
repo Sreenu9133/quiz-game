@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./style.css">
+    <title>JS Quiz</title>
+</head>
+
+<body>
+
+    <div class="launch-quote" id="show-time">
+        <h1>Hello Guys, Good Friday tho bekar ho gaya, Sunday utilize karlete hai.......🥲💻✨</h1>
+    </div>
+
+
+    <div class="quiz-container" id="quiz-show">
+        <div class="quiz-card" id="quiz-card">
+            <p id="q-count">1</p>
+            <h3 class="question" id="q-item"></h3>
+            <div id="options-list"></div>
+
+            <p id="feedback" style="font-weight: bold; margin: 15px 0;"></p>
+            <button class="btn-red bg-danger p-2" id="study-trigger-btn" style="display: none;" onclick="showExplaination()">chalo ispe, click karo btate hai</button>
+
+
+            <div id="study-container">
+                <p id="explaination"></p>
+                <button class="btn-green bg-success p-2" onclick="nextQuestion()">Next Question 🚀</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const data = [
+            {
+                question: "JS kya hai?",
+                options: ["scripting language", "programming language", "dono", "koi v nhi"],
+                correct: "dono",
+                study: "<b>JS</b> ek client side scripting language hai but isse hum programming language v consider kar sakte hai, kyunki isse hum backend me v use kar sakte hai."
+            },
+            {
+                question: "JS me variable declare karne ka modern tareeka?",
+                options: ["let", "var", "const"],
+                correct: "let",
+                study: "<b>let</b> block-scoped hota hai aur modern coding mein var se behtar mana jata hai, kyunki dobara same name se declare nahi kar sakte jisse galti se v override nahi hoga."
+            },
+            {
+                question: "=== kya check karta hai?",
+                options: ["sirf value", "value aur type dono", "kuch nahi", "sirf type"],
+                correct: "value aur type dono",
+                study: "=== (Strict Equality) check karta hai ki value aur uska data type (string, number etc.) dono same hain ya nahi."
+            },
+            {
+                question: "DOM ka full form kya hai?",
+                options: ["Data Object Model", "Direct Object Model", "Document Object Model", "dono"],
+                correct: "Document Object Model",
+                study: "DOM browser ka ek interface hai jo HTML ko JS se control karne deta hai."
+            },
+            {
+                question: "console me print karne ke liye kya use karte hai?",
+                options: ["console.log()", "print.log()", "log()", "koi v nhi"],
+                correct: "console.log()",
+                study: "Debugging ke liye <b>console.log()</b> sahi hai, iski output hame inspect karke console pe dikhta hai."
+            }
+        ]
+
+        let index = 0;
+
+
+         function loadStartPage(){
+            document.getElementById('show-time').style.display = 'none';
+            document.getElementById('quiz-show').style.display = 'flex';
+            showQuestion();
+        }
+        
+        setTimeout(loadStartPage, 3000);
+
+        function showQuestion(){
+            if (index >= data.length){
+                document.getElementById('quiz-card').innerHTML = 
+                    `<h2 class="display-4 mb-3 text-light fw-bolder">Quiz khatam! 🏆</h2>
+                    <button class="btn btn-primary px-5 shadow fs-3" onClick='location.reload()'>wapas start kare</button>`;
+                return;
+            }
+
+            // UI reset kar rahe hai bhai 
+            document.body.style.background= "linear-gradient(to right, #2c5364, #203a43, #0f2027)";
+            document.getElementById('feedback').innerText = "";
+            document.getElementById('study-trigger-btn').style.display = 'none';
+            document.getElementById('study-container').style.display = 'none';
+
+            const item = data[index];
+            document.getElementById('q-count').innerText = "Question" + (index+1) + "of" + (data.length);
+            document.getElementById('q-item').innerText = item.question;
+            document.getElementById('explaination').innerHTML = item.study;
+
+            // options generate kar rahe hai 
+            const list = document.getElementById('options-list');
+            list.innerHTML = "";
+
+            item.options.forEach(function(opt){
+                const btn = document.createElement('button')
+                btn.innerText = opt;
+
+                btn.onclick = function(){
+                    checkAnswer(opt);
+                };
+
+                list.appendChild(btn);
+            })
+        }
+
+        function checkAnswer(userAnswer){
+            if (userAnswer === data[index].correct){
+                document.body.style.backgroundColor = "#2ecc71";
+                document.getElementById('feedback').innerText = "Sahi jawab bhai! 🎉";
+                setTimeout(nextQuestion, 1200);
+            } else{
+                document.body.style.backgroundColor = "#e74c3c";
+                document.getElementById('feedback').innerText = "Arey bhai, galat answer diya tumne! ❌";
+                document.getElementById('study-trigger-btn').style.display = 'block';
+            }
+        }
+
+        function showExplaination(){
+            document.getElementById('study-trigger-btn').style.display = 'none';
+            document.getElementById('study-container').style.display = 'block';
+            document.body.style.backgroundColor = "#eef2f3";
+        }
+
+        function nextQuestion(){
+            index++;
+            showQuestion();
+        }
+    </script>
+
+</body>
+
+</html>
